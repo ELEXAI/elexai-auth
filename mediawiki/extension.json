@@ -4,7 +4,7 @@
 	"author": [
 		"ELEXAI"
 	],
-	"url": "https://github.com/ELEXAI/elexai-auth/tree/main/mediawiki",
+	"url": "https://github.com/elexis-eu/elexai-auth/tree/main/mediawiki",
 	"descriptionmsg": "elexaiauth-desc",
 	"license-name": "Apache-2.0",
 	"type": "other",

@@ -10,7 +10,7 @@
     "repositories": [
         {
             "type": "vcs",
-            "url": "https://github.com/ELEXAI/elexai-auth"
+            "url": "https://github.com/elexis-eu/elexai-auth"
         }
     ]
 }

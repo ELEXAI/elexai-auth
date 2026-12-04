@@ -3,7 +3,7 @@
     "description": "Validate ELEXAI single sign-on (Keycloak/OIDC) tokens in PHP services",
     "type": "library",
     "license": "Apache-2.0",
-    "homepage": "https://github.com/ELEXAI/elexai-auth",
+    "homepage": "https://github.com/elexis-eu/elexai-auth",
     "require": {
         "php": ">=8.1",
         "ext-json": "*",

@@ -4,7 +4,7 @@ One version covers every package in this repository.
 
 ## 0.2.0 (2026-12-04)
 
-- Moved out of the [portal repository](https://github.com/ELEXAI/portal)
+- Moved out of the [portal repository](https://github.com/elexis-eu/elexai-portal)
   (`packages/elexai-auth`, commit `1fa81ca`) into its own repository.
 - Python: the core needs only PyJWT. Starlette and FastAPI are optional extras
   (`[starlette]`, `[fastapi]`). Existing imports work unchanged.

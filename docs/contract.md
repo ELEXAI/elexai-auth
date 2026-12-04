@@ -38,7 +38,7 @@ through.
 | `claims` | All claims, for anything else |
 
 The realm roles (`user`, `lexicographer`, `graph-editor`, `admin`, ...) are
-described in the [portal README](https://github.com/ELEXAI/portal#43-roles).
+described in the [portal README](https://github.com/elexis-eu/elexai-portal#43-roles).
 
 ## Requests
 

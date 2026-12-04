@@ -10,7 +10,7 @@ install from a subdirectory.
 
 ```jsonc
 {
-    "repositories": [{ "type": "vcs", "url": "https://github.com/ELEXAI/elexai-auth" }],
+    "repositories": [{ "type": "vcs", "url": "https://github.com/elexis-eu/elexai-auth" }],
     "require": { "elexai/auth": "^0.2" }
 }
 ```

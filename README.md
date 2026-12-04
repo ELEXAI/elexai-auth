@@ -19,7 +19,7 @@ down in the [token contract](docs/contract.md).
 | Elexifier API | Python | Python `protect()` (FastAPI) or `protect_wsgi()` (Flask, Django) | [Elexifier](docs/integrating.md#elexifier) |
 | Lexonomy | Python, Bottle | Python `protect_wsgi(optional=True)` next to Lexonomy's own logins | [Lexonomy](docs/integrating.md#lexonomy) |
 | Wikibase (`kg.elex.is`) | MediaWiki | The `ElexaiAuth` extension for API calls; the OpenID Connect extension for browser login | [Wikibase](docs/integrating.md#wikibase-mediawiki) |
-| Portal | FastAPI | Python `TokenValidator` for its own login | [portal repository](https://github.com/ELEXAI/portal) |
+| Portal | FastAPI | Python `TokenValidator` for its own login | [portal repository](https://github.com/elexis-eu/elexai-portal) |
 
 Browser front ends (Riot, Vue, React) do not use these packages. They sign
 in with a standard OIDC library such as `oidc-client-ts` and send the access
@@ -33,22 +33,21 @@ One tag, `vX.Y.Z`, releases every package at the same version.
 
 ```bash
 # Python (add the [starlette] extra for FastAPI/Starlette)
-pip install "elexai-auth[starlette] @ git+https://github.com/ELEXAI/elexai-auth@v0.2.0#subdirectory=python"
-uv add "elexai-auth[starlette] @ git+https://github.com/ELEXAI/elexai-auth@v0.2.0#subdirectory=python"
+pip install "elexai-auth[starlette] @ git+https://github.com/elexis-eu/elexai-auth@v0.2.0#subdirectory=python"
+uv add "elexai-auth[starlette] @ git+https://github.com/elexis-eu/elexai-auth@v0.2.0#subdirectory=python"
 ```
 
 ```jsonc
 // PHP: composer.json
 {
-    "repositories": [{ "type": "vcs", "url": "https://github.com/ELEXAI/elexai-auth" }],
+    "repositories": [{ "type": "vcs", "url": "https://github.com/elexis-eu/elexai-auth" }],
     "require": { "elexai/auth": "^0.2" }
 }
 ```
 
 For the MediaWiki extension, see [mediawiki/README.md](mediawiki/README.md).
 
-The repository is private for now. Installing from it needs GitHub access, for
-example a token in `~/.netrc` or Composer's `github-oauth` setting.
+The repository is public, so installing needs no GitHub token.
 
 ## Settings
 

@@ -2,7 +2,7 @@
 
 How each ELEXAI component signs users in through the ELEXAI realm. The overall
 design, including when to use the oauth2-proxy gateway instead, is in
-[section 4.5 of the portal README](https://github.com/ELEXAI/portal#45-integrating-the-components).
+[section 4.5 of the portal README](https://github.com/elexis-eu/elexai-portal#45-integrating-the-components).
 
 - [Keycloak: register the service](#keycloak-register-the-service)
 - [LinkingTK](#linkingtk)
@@ -27,7 +27,7 @@ the audience its tokens must carry.
    (the portal, the service's own front end, another service) needs an
    *Audience* mapper with *Included Client Audience* set to the service. The
    portal already has one for `linkingtk` in
-   [realm-elexai.json](https://github.com/ELEXAI/portal/blob/main/keycloak/realm-elexai.json).
+   [realm-elexai.json](https://github.com/elexis-eu/elexai-portal/blob/main/keycloak/realm-elexai.json).
 3. **Roles**: the realm's role mappers already add `roles` and
    `realm_access.roles`. Nothing to do per client.
 4. Set `ELEXAI_AUTH_ISSUER` and `ELEXAI_AUTH_AUDIENCE` (the client ID) on the
@@ -36,7 +36,7 @@ the audience its tokens must carry.
 ## LinkingTK
 
 Already integrated, without changes to the LinkingTK repository. The
-[integration repository](https://github.com/ELEXAI/integration/blob/main/services/linkingtk/elexai_app.py)
+[integration repository](https://github.com/elexis-eu/elexai-integration/blob/main/services/linkingtk/elexai_app.py)
 wraps the unchanged app:
 
 ```python
@@ -114,7 +114,7 @@ authorization code flow:
 3. It finds or creates the Lexonomy user by `claims["email"]`, then sets
    `email` and `sessionkey` exactly as `login.json` does.
 
-The portal's backend ([oidc.py](https://github.com/ELEXAI/portal/blob/main/backend/src/elexai_portal/oidc.py))
+The portal's backend ([oidc.py](https://github.com/elexis-eu/elexai-portal/blob/main/backend/src/elexai_portal/oidc.py))
 is a worked example of steps 1 and 2. This change goes into the Lexonomy
 repository and needs agreement from its maintainers.
 

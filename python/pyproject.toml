@@ -16,7 +16,7 @@ starlette = ["starlette>=0.40", "anyio>=4"]
 fastapi = ["fastapi>=0.115"]
 
 [project.urls]
-Repository = "https://github.com/ELEXAI/elexai-auth"
+Repository = "https://github.com/elexis-eu/elexai-auth"
 
 [dependency-groups]
 dev = [

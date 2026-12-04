@@ -4,7 +4,7 @@ Validates access tokens from the ELEXAI single sign-on (Keycloak) in Python
 services. The rules it applies are in the [token contract](../docs/contract.md).
 
 ```bash
-pip install "elexai-auth[starlette] @ git+https://github.com/ELEXAI/elexai-auth@v0.2.0#subdirectory=python"
+pip install "elexai-auth[starlette] @ git+https://github.com/elexis-eu/elexai-auth@v0.2.0#subdirectory=python"
 ```
 
 | Extra | Needed for |

@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --python ${{ matrix.python }} pytest
+      - name: Core works without Starlette
+        run: uv run --isolated --no-dev --python ${{ matrix.python }} python -c "import sys, elexai_auth; assert 'starlette' not in sys.modules"
+
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - php: "8.1"
+            deps: lowest
+          - php: "8.4"
+            deps: highest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: openssl
+          coverage: none
+      - run: composer update --no-progress ${{ matrix.deps == 'lowest' && '--prefer-lowest' || '' }}
+      - run: vendor/bin/phpunit
+
+  mediawiki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - run: composer install --no-progress --no-dev
+      - name: End-to-end test in MediaWiki 1.43
+        run: docker run --rm -v "$PWD:/elexai-auth:ro" --entrypoint bash mediawiki:1.43 /elexai-auth/mediawiki/tests/smoke.sh

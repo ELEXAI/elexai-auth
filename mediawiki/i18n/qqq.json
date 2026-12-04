@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"ELEXAI"
+		]
+	},
+	"elexaiauth-desc": "{{desc|name=ElexaiAuth|url=https://github.com/ELEXAI/elexai-auth}}",
+	"elexaiauth-invalid-token": "API error when a bearer token fails validation.\n\nParameters:\n* $1 - technical reason, in English",
+	"elexaiauth-missing-role": "API error when a valid token lacks the configured realm role.\n\nParameters:\n* $1 - role name",
+	"elexaiauth-no-account": "API error when no wiki account belongs to the token's person.\n\nParameters:\n* $1 - ELEXAI user name, or subject ID"
+}

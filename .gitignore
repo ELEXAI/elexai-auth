@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+dist/
+
+# PHP
+vendor/
+.phpunit.cache/
+
+# Local settings
+.env
+/composer.lock
+mediawiki/composer.lock

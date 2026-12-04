@@ -1,0 +1,16 @@
+{
+    "name": "elexai/mediawiki-elexai-auth",
+    "description": "MediaWiki extension: ELEXAI single sign-on access tokens on the Action and REST APIs",
+    "type": "mediawiki-extension",
+    "license": "Apache-2.0",
+    "require": {
+        "php": ">=8.1",
+        "elexai/auth": "^0.2"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/ELEXAI/elexai-auth"
+        }
+    ]
+}

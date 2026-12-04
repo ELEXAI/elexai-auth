@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"ELEXAI"
+		]
+	},
+	"elexaiauth-desc": "Accepts ELEXAI single sign-on access tokens (Authorization: Bearer) on the Action and REST APIs",
+	"elexaiauth-invalid-token": "The ELEXAI access token was rejected: $1",
+	"elexaiauth-missing-role": "The ELEXAI access token lacks the \"$1\" role.",
+	"elexaiauth-no-account": "No wiki account is linked to the ELEXAI user \"$1\". Sign in to the wiki in a browser once to link it."
+}

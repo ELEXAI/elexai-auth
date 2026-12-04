@@ -1,0 +1,65 @@
+{
+	"name": "ElexaiAuth",
+	"version": "0.2.0",
+	"author": [
+		"ELEXAI"
+	],
+	"url": "https://github.com/ELEXAI/elexai-auth/tree/main/mediawiki",
+	"descriptionmsg": "elexaiauth-desc",
+	"license-name": "Apache-2.0",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.43.0",
+		"platform": {
+			"php": ">= 8.1"
+		}
+	},
+	"load_composer_autoloader": true,
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\ElexaiAuth\\": "src/"
+	},
+	"MessagesDirs": {
+		"ElexaiAuth": [
+			"i18n"
+		]
+	},
+	"SessionProviders": {
+		"MediaWiki\\Extension\\ElexaiAuth\\BearerSessionProvider": {
+			"class": "MediaWiki\\Extension\\ElexaiAuth\\BearerSessionProvider",
+			"services": [
+				"ConnectionProvider",
+				"UserIdentityLookup"
+			],
+			"args": [
+				[]
+			]
+		}
+	},
+	"config": {
+		"ElexaiAuthIssuer": {
+			"value": null,
+			"description": "Realm URL as it appears in tokens, for example https://auth.elex.is/realms/elexai. Required."
+		},
+		"ElexaiAuthAudience": {
+			"value": "wikibase",
+			"description": "This wiki's client ID, which must be in the token's aud claim. null skips the check."
+		},
+		"ElexaiAuthJwksUrl": {
+			"value": null,
+			"description": "Where to fetch signing keys. Discovered from the issuer when null."
+		},
+		"ElexaiAuthLeeway": {
+			"value": 30,
+			"description": "Allowed clock skew in seconds."
+		},
+		"ElexaiAuthUserMapping": {
+			"value": "openidconnect",
+			"description": "How a token finds its wiki account: 'openidconnect' (linked by the OpenID Connect extension, by issuer and subject) or 'username' (preferred_username is the wiki user name)."
+		},
+		"ElexaiAuthRequiredRole": {
+			"value": "user",
+			"description": "ELEXAI realm role a token must have; null or empty accepts any signed-in person. Wiki rights still come from the account's wiki groups."
+		}
+	},
+	"manifest_version": 2
+}

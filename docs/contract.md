@@ -37,8 +37,13 @@ through.
 | `groups` | `groups`, without the leading `/` of Keycloak group paths |
 | `claims` | All claims, for anything else |
 
-The realm roles (`user`, `lexicographer`, `graph-editor`, `admin`, ...) are
-described in the [portal README](https://github.com/elexis-eu/elexai-portal#43-roles).
+`roles` holds both kinds of realm role: the **roles** people are granted
+(`user`, `lexicographer`, ...) and the **permissions** those roles include,
+named `<service>:<action>` (`linkingtk:link`, ...). Keycloak expands composite
+roles into the token, so no lookup is needed. Services should check
+permissions, so that which roles include them can change without touching the
+service. Both are described in the
+[portal README](https://github.com/elexis-eu/elexai-portal#43-roles).
 
 ## Requests
 

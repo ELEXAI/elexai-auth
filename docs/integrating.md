@@ -47,8 +47,8 @@ protect(
     AuthSettings.from_env(),
     public=["/health", "/docs", "/docs/oauth2-redirect", "/openapi.json"],
     rules=[
-        Rule("*", "/", roles={"user"}),
-        Rule("POST", "/link/", roles={"lexicographer"}),
+        Rule("*", "/", roles={"linkingtk:use"}),
+        Rule("POST", "/link/", roles={"linkingtk:link"}),
     ],
 )
 ```
@@ -142,7 +142,7 @@ from elexai_auth import AuthSettings, Rule, current_user, protect
 
 app = FastAPI()
 protect(app, AuthSettings.from_env(), public=["/health"],
-        rules=[Rule("POST", "/", roles={"lexicographer"})])
+        rules=[Rule("POST", "/", roles={"myservice:write"})])
 
 @app.get("/me")
 def me(user=Depends(current_user)):

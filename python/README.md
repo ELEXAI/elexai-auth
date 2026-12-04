@@ -23,12 +23,12 @@ protect(
     app,
     AuthSettings.from_env(),               # reads ELEXAI_AUTH_* (below)
     public=["/health", "/docs", "/openapi.json"],
-    rules=[Rule("POST", "/link/", roles={"lexicographer"})],
+    rules=[Rule("POST", "/link/", roles={"linkingtk:link"})],
 )
 ```
 
 Inside a route, `Depends(current_user)` gives the `User`, and
-`Depends(require_roles("admin"))` checks a role. The user is also in
+`Depends(require_roles("linkingtk:link"))` checks a permission (any role name works too). The user is also in
 `request.state.user`.
 
 ## Bottle, Flask, Django (WSGI)
